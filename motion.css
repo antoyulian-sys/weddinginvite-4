@@ -1,0 +1,726 @@
+/* Complete Google Font imports matching all cloned font utilities */
+@import "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap";
+@import "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap";
+@import "https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400&display=swap";
+
+/* ==========================================================================
+   HERO CINEMATIC MOTION STAGE (Cloned 8s Pull-Back & Bloom Choreography)
+   Mirrors Motion-35-Jawa-brake-compress.mp4 pacing using uploaded elements
+   ========================================================================== */
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #cfc4b8 0%,
+    #dfd6cd 32%,
+    #cbbeb1 64%,
+    #9f8f81 100%
+  );
+  perspective: 1100px;
+}
+
+.hero-sky-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 90% 55% at 50% 24%,
+    rgba(255, 250, 244, 0.72) 0%,
+    rgba(232, 223, 213, 0.32) 48%,
+    rgba(110, 92, 78, 0.22) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Layer 1: Cultural Wayang Gunungan silhouette behind gazebo */
+.hero-gunungan {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 62%;
+  max-width: 300px;
+  transform: translate(-50%, 18%) scale(0.84);
+  opacity: 0;
+  filter: sepia(0.35) contrast(0.95) drop-shadow(0 6px 18px rgba(72, 46, 28, 0.16));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.hero-motion-active .hero-gunungan {
+  animation: heroGununganRise 4.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+@keyframes heroGununganRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 18%) scale(0.84);
+  }
+  100% {
+    opacity: 0.22;
+    transform: translate(-50%, 0%) scale(1);
+  }
+}
+
+/* Layer 2: Dreamy Watercolor Golden Gazebo in inner portal depth */
+.hero-gazebo {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  width: 82%;
+  max-width: 395px;
+  transform: translate(-50%, 6%) scale(1.42);
+  opacity: 0.88;
+  filter: sepia(0.14) saturate(0.88) drop-shadow(0 8px 22px rgba(65, 45, 32, 0.16));
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.hero-motion-active .hero-gazebo {
+  animation: heroGazeboPull 4.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes heroGazeboPull {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, 6%) scale(1.42);
+  }
+  100% {
+    opacity: 0.94;
+    transform: translate(-50%, 0%) scale(0.96);
+  }
+}
+
+/* Layer 3: Classical Floral Ionic Pillars flanking left & right (3D parallax) */
+.hero-pillar-left,
+.hero-pillar-right {
+  position: absolute;
+  bottom: 4%;
+  width: 33%;
+  max-width: 164px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  filter: sepia(0.12) contrast(0.96) drop-shadow(0 8px 16px rgba(48, 32, 22, 0.22));
+  will-change: transform, opacity;
+}
+
+.hero-pillar-left {
+  left: -10%;
+  transform: translateX(-45%) scale(1.48);
+}
+
+.hero-pillar-right {
+  right: -10%;
+  transform: translateX(45%) scale(1.48) scaleX(-1);
+}
+
+.hero-motion-active .hero-pillar-left {
+  animation: heroPillarLeftIn 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.hero-motion-active .hero-pillar-right {
+  animation: heroPillarRightIn 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes heroPillarLeftIn {
+  0% { opacity: 0; transform: translateX(-45%) scale(1.48); }
+  35% { opacity: 0.88; }
+  100% { opacity: 0.92; transform: translateX(0%) scale(1); }
+}
+
+@keyframes heroPillarRightIn {
+  0% { opacity: 0; transform: translateX(45%) scale(1.48) scaleX(-1); }
+  35% { opacity: 0.88; }
+  100% { opacity: 0.92; transform: translateX(0%) scale(1) scaleX(-1); }
+}
+
+/* Layer 4: Twin Penjor / Janur Arches unfurling symmetrically (3.1s -> 6.2s) */
+.hero-janur-left,
+.hero-janur-right {
+  position: absolute;
+  bottom: 22%;
+  width: 44%;
+  max-width: 215px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 6px 14px rgba(55, 36, 22, 0.22));
+  will-change: transform, opacity;
+}
+
+.hero-janur-left {
+  left: -5%;
+  transform-origin: bottom left;
+  transform: translateY(22%) rotate(-16deg) scale(0.72);
+}
+
+.hero-janur-right {
+  right: -5%;
+  transform-origin: bottom right;
+  transform: translateY(22%) rotate(16deg) scale(0.72);
+}
+
+.hero-motion-active .hero-janur-left {
+  animation: heroJanurLeftUnfurl 3.1s cubic-bezier(0.16, 1, 0.3, 1) 3.1s forwards;
+}
+
+.hero-motion-active .hero-janur-right {
+  animation: heroJanurRightUnfurl 3.1s cubic-bezier(0.16, 1, 0.3, 1) 3.1s forwards;
+}
+
+@keyframes heroJanurLeftUnfurl {
+  0% { opacity: 0; transform: translateY(22%) rotate(-16deg) scale(0.72); }
+  100% { opacity: 0.94; transform: translateY(0%) rotate(0deg) scale(1); }
+}
+
+@keyframes heroJanurRightUnfurl {
+  0% { opacity: 0; transform: translateY(22%) rotate(16deg) scale(0.72); }
+  100% { opacity: 0.94; transform: translateY(0%) rotate(0deg) scale(1); }
+}
+
+.hero-janur-sway-left {
+  transform-origin: bottom left;
+  animation: goyangJanurL 8s ease-in-out infinite;
+}
+
+.hero-janur-sway-right {
+  transform-origin: bottom right;
+  animation: goyangJanurR 8.5s ease-in-out infinite;
+}
+
+@keyframes goyangJanurL {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes goyangJanurR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-2.5deg); }
+}
+
+/* Layer 5: Foreground Classical Draped Wedding Arch Portal (Camera Pull-Back!) */
+.hero-arch-portal {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 96%;
+  max-width: 465px;
+  transform-origin: 50% 62%;
+  transform: translate(-50%, 10%) scale(2.75);
+  opacity: 0.98;
+  filter: sepia(0.10) drop-shadow(0 12px 26px rgba(42, 26, 18, 0.28));
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.hero-motion-active .hero-arch-portal {
+  animation: heroArchPullBack 4.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes heroArchPullBack {
+  0% { transform: translate(-50%, 10%) scale(2.75); opacity: 0.96; }
+  100% { transform: translate(-50%, 0%) scale(1.0); opacity: 1; }
+}
+
+/* Layer 6: Ethereal Baby's Breath mist foliage (upper edges) */
+.hero-breath-left,
+.hero-breath-right {
+  position: absolute;
+  top: 7%;
+  width: 40%;
+  max-width: 190px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 7;
+  will-change: transform, opacity;
+}
+
+.hero-breath-left {
+  left: -12%;
+  transform: translate(-25%, -10%) scale(0.8);
+}
+
+.hero-breath-right {
+  right: -12%;
+  transform: translate(25%, -10%) scale(0.8);
+}
+
+.hero-motion-active .hero-breath-left {
+  animation: heroBloomFade 3.0s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards;
+}
+
+.hero-motion-active .hero-breath-right {
+  animation: heroBloomFadeRight 3.0s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards;
+}
+
+@keyframes heroBloomFade {
+  0% { opacity: 0; transform: translate(-25%, -10%) scale(0.8); }
+  100% { opacity: 0.52; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes heroBloomFadeRight {
+  0% { opacity: 0; transform: translate(25%, -10%) scale(0.8); }
+  100% { opacity: 0.52; transform: translate(0, 0) scale(1); }
+}
+
+/* Layer 7: 4-Corner Blooming Florals (pushed cleanly outward to frame title) */
+.hero-corner-tl,
+.hero-corner-tr,
+.hero-corner-bl,
+.hero-corner-br,
+.hero-bottom-center {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-corner-tl {
+  top: -5%;
+  left: -13%;
+  width: 46%;
+  max-width: 224px;
+  z-index: 8;
+  transform: translate(-35%, -30%) scale(0.68) rotate(-10deg);
+}
+
+.hero-corner-tr {
+  top: -5%;
+  right: -13%;
+  width: 46%;
+  max-width: 224px;
+  z-index: 8;
+  transform: translate(35%, -30%) scale(0.68) rotate(10deg);
+}
+
+.hero-corner-bl {
+  bottom: -4%;
+  left: -10%;
+  width: 54%;
+  max-width: 260px;
+  z-index: 9;
+  transform: translate(-35%, 35%) scale(0.72);
+}
+
+.hero-corner-br {
+  bottom: -4%;
+  right: -10%;
+  width: 54%;
+  max-width: 260px;
+  z-index: 9;
+  transform: translate(35%, 35%) scale(0.72);
+}
+
+.hero-bottom-center {
+  bottom: -6%;
+  left: 50%;
+  width: 64%;
+  max-width: 310px;
+  z-index: 8;
+  transform: translate(-50%, 40%) scale(0.75);
+}
+
+.hero-motion-active .hero-corner-tl {
+  animation: cornerBloomTL 3.1s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards;
+}
+
+.hero-motion-active .hero-corner-tr {
+  animation: cornerBloomTR 3.1s cubic-bezier(0.16, 1, 0.3, 1) 2.2s forwards;
+}
+
+.hero-motion-active .hero-corner-bl {
+  animation: cornerBloomBL 3.2s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+.hero-motion-active .hero-corner-br {
+  animation: cornerBloomBR 3.2s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+.hero-motion-active .hero-bottom-center {
+  animation: cornerBloomBottom 3.2s cubic-bezier(0.16, 1, 0.3, 1) 2.0s forwards;
+}
+
+@keyframes cornerBloomTL {
+  0% { opacity: 0; transform: translate(-35%, -30%) scale(0.68) rotate(-10deg); }
+  100% { opacity: 0.96; transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+@keyframes cornerBloomTR {
+  0% { opacity: 0; transform: translate(35%, -30%) scale(0.68) rotate(10deg); }
+  100% { opacity: 0.96; transform: translate(0, 0) scale(1) rotate(0deg); }
+}
+
+@keyframes cornerBloomBL {
+  0% { opacity: 0; transform: translate(-35%, 35%) scale(0.72); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes cornerBloomBR {
+  0% { opacity: 0; transform: translate(35%, 35%) scale(0.72); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes cornerBloomBottom {
+  0% { opacity: 0; transform: translate(-50%, 40%) scale(0.75); }
+  100% { opacity: 0.96; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Layer 8: Twin Flying White Doves with Gold Glitter */
+.hero-dove-1,
+.hero-dove-2 {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  filter: drop-shadow(0 4px 10px rgba(160, 133, 89, 0.38));
+  will-change: transform, opacity;
+}
+
+.hero-dove-1 {
+  top: 24%;
+  left: -24%;
+  width: 24%;
+  max-width: 112px;
+}
+
+.hero-dove-2 {
+  top: 17%;
+  right: -20%;
+  width: 18%;
+  max-width: 86px;
+}
+
+.hero-motion-active .hero-dove-1 {
+  animation: doveSoarRight 4.6s cubic-bezier(0.32, 0.04, 0.25, 1) 3.5s forwards;
+}
+
+.hero-motion-active .hero-dove-2 {
+  animation: doveSoarLeft 4.4s cubic-bezier(0.32, 0.04, 0.25, 1) 4.1s forwards;
+}
+
+@keyframes doveSoarRight {
+  0% { opacity: 0; transform: translate(0%, 38%) scale(0.72) rotate(-8deg); }
+  16% { opacity: 0.95; }
+  52% { opacity: 0.96; transform: translate(230%, -18%) scale(0.95) rotate(-4deg); }
+  84% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(520%, -75%) scale(0.66) rotate(-10deg); }
+}
+
+@keyframes doveSoarLeft {
+  0% { opacity: 0; transform: translate(0%, 30%) scaleX(-1) scale(0.65) rotate(-8deg); }
+  18% { opacity: 0.92; }
+  55% { opacity: 0.92; transform: translate(-250%, -14%) scaleX(-1) scale(0.86) rotate(-3deg); }
+  85% { opacity: 0.72; }
+  100% { opacity: 0; transform: translate(-540%, -62%) scaleX(-1) scale(0.58) rotate(-9deg); }
+}
+
+/* Layer 9: Soft Warm-Cream Sky Mist Veil brightening upper canvas before title reveal */
+.hero-cream-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 86% 48% at 50% 34%,
+    rgba(235, 227, 219, 0.88) 0%,
+    rgba(226, 218, 210, 0.70) 46%,
+    rgba(221, 213, 207, 0.16) 76%,
+    rgba(221, 213, 207, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9;
+  will-change: opacity;
+}
+
+.hero-motion-active .hero-cream-veil {
+  animation: heroVeilBloom 2.7s ease-out 5.1s forwards;
+}
+
+@keyframes heroVeilBloom {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: linear-gradient(to top, #ddd5cf 8%, rgba(221, 213, 207, 0.55) 48%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hero-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff8de 0%, #d4af37 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.hero-motion-active .hero-sparkle {
+  animation: sparkleDrift var(--sp-dur, 5.5s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+
+@keyframes sparkleDrift {
+  0% { opacity: 0; transform: translateY(16px) scale(0.4); }
+  25% { opacity: 0.85; }
+  75% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-72px) scale(1.1); }
+}
+
+/* ==========================================================================
+   EXPLICIT COMPONENT LAYOUT CLASSES (Zero dependency on uncompiled utilities)
+   ========================================================================== */
+
+.hero-title-glow {
+  text-shadow: 0 2px 16px rgba(255, 250, 244, 0.85), 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+/* Gentle slow sway for Penjor / Janur in Wedding Day & Closing */
+@keyframes janurSwayGentle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+.animate-janur-sway {
+  transform-origin: top center;
+  animation: janurSwayGentle 7.5s ease-in-out infinite;
+}
+
+/* Child 2: Quote Baby's Breath far corners */
+.quote-breath-left,
+.quote-breath-right {
+  position: absolute;
+  top: 4px;
+  width: 94px;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 1;
+}
+.quote-breath-left { left: -24px; }
+.quote-breath-right { right: -24px; }
+
+/* Child 3: Seamless 3-Slice Royal Baroque Scroll */
+.scroll-top-slice {
+  background-image: url('./assets/scroll-top.png');
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  min-height: 112px;
+  padding-top: 48px;
+  padding-bottom: 6px;
+}
+
+.scroll-mid-slice {
+  background-image: url('./assets/scroll-mid.png');
+  background-size: 100% 100%;
+  background-repeat: repeat-y;
+  padding-left: 13%;
+  padding-right: 13%;
+  margin-top: -1px;
+}
+
+.scroll-bot-slice {
+  background-image: url('./assets/scroll-bottom.png');
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  aspect-ratio: 516 / 119;
+  margin-top: -2px;
+}
+
+/* Child 3: Bride & Groom Oval Portraits + Hugging Florals */
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bride-groom-portrait {
+  position: relative;
+  width: 214px;
+  aspect-ratio: 477 / 651;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2.5px solid #661A1A;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  background-color: #ffffff;
+  z-index: 10;
+}
+
+.portrait-floral-right {
+  position: absolute;
+  top: 12px;
+  right: -24px;
+  width: 104px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.portrait-floral-left {
+  position: absolute;
+  bottom: -14px;
+  left: -20px;
+  width: 90px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Child 4: Subtle Wayang Gunungan Watermark behind Countdown */
+.countdown-gunungan {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 158px;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Child 5: Wedding Day Flanking Penjor & Classical Pillars */
+.weddingday-janur-left {
+  position: absolute;
+  top: -2px;
+  left: -16px;
+  width: 148px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.weddingday-janur-right {
+  position: absolute;
+  top: -2px;
+  right: -16px;
+  width: 148px;
+  pointer-events: none;
+  z-index: 10;
+  transform: scaleX(-1);
+}
+
+.weddingday-pillar-left {
+  position: absolute;
+  bottom: 24px;
+  left: -58px;
+  width: 126px;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.weddingday-pillar-right {
+  position: absolute;
+  bottom: 24px;
+  right: -58px;
+  width: 126px;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  transform: scaleX(-1);
+}
+
+/* Child 6: Classical Wedding Arch Couple Frame Stage */
+.ornate-arch-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 704 / 710;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ornate-arch-photo {
+  position: absolute;
+  width: 52%;
+  height: 60%;
+  top: 30%;
+  left: 24%;
+  overflow: hidden;
+  border-top-left-radius: 140px;
+  border-top-right-radius: 140px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  border: 2px solid rgba(160, 133, 89, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+
+.ornate-arch-crown {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.95;
+}
+
+.ornate-arch-rose-left {
+  position: absolute;
+  bottom: 2%;
+  left: 4%;
+  width: 86px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.ornate-arch-rose-right {
+  position: absolute;
+  bottom: 2%;
+  right: 4%;
+  width: 86px;
+  pointer-events: none;
+  z-index: 30;
+  transform: scaleX(-1);
+}
+
+/* Child 9: Wedding Gift Corner Floral (Cleanly outside title & copy!) */
+.gift-corner-floral {
+  position: absolute;
+  top: -30px;
+  left: -26px;
+  width: 106px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Child 12: Closing Penjor Alignment */
+.closing-janur-left {
+  position: absolute;
+  top: -40px;
+  left: -38px;
+  width: 140px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.closing-janur-right {
+  position: absolute;
+  top: -40px;
+  right: -38px;
+  width: 140px;
+  pointer-events: none;
+  z-index: 20;
+  transform: scaleX(-1);
+}
